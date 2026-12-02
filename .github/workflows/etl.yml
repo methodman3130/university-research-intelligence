@@ -1,0 +1,45 @@
+name: Nightly opportunity harvest
+
+# Replaces the Render Cron Job from render.yaml. The harvest scrapes 16
+# agency sites and routinely runs for several minutes, which is well past
+# the ~60s ceiling a Vercel Cron function gets, so it lives here instead.
+# 19:00 UTC = 03:00 Asia/Manila — off-peak for Philippine agency sites.
+
+on:
+  schedule:
+    - cron: "0 19 * * *"
+  workflow_dispatch: {}   # lets you trigger a harvest by hand from the Actions tab
+
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run harvest and deadline notifications
+        env:
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          MONGODB_DB_NAME: ${{ secrets.MONGODB_DB_NAME }}
+          SECRET_KEY: ${{ secrets.SECRET_KEY }}
+          FRONTEND_URL: ${{ secrets.FRONTEND_URL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+        run: python -m app.etl.run_once
