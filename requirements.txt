@@ -13,6 +13,11 @@ python-jose[cryptography]
 bcrypt
 google-auth
 email-validator
+# Required by app.api.research_routes, which uses File/UploadFile.
+# fastapi[standard] used to pull this in implicitly; plain `fastapi`
+# does not, and without it FastAPI raises at import time:
+#   RuntimeError: Form data requires "python-multipart" to be installed.
+python-multipart
 requests
 beautifulsoup4
 lxml
