@@ -11,8 +11,14 @@ import axios from "axios"
 const COLD_START_TIMEOUT_MS = 90000
 const NORMAL_TIMEOUT_MS = 25000
 
+// The API is now a Vercel serverless function served from this same
+// origin (see api/index.py and vercel.json), so the default is a
+// relative baseURL -- no CORS, no hard-coded deployment host. `??` not
+// `||` so an explicitly empty VITE_API_URL still means same-origin.
+// Set VITE_API_URL only to point a build at some other backend.
 const baseURL =
-  import.meta.env.VITE_API_URL || "http://localhost:8000"
+  import.meta.env.VITE_API_URL ??
+  (import.meta.env.DEV ? "http://localhost:8000" : "")
 
 const client = axios.create({
   baseURL,
@@ -101,6 +107,30 @@ client.interceptors.response.use(
 export function errorMessage(error, fallback = "Something went wrong.") {
   const detail = error?.response?.data?.detail
   if (typeof detail === "string" && detail.trim()) return detail
+
+  // FastAPI returns 422 validation errors as an ARRAY of objects
+  // ({type, loc, msg, input, ctx}), not a string. Rendering that array
+  // straight into JSX throws React error #31 ("Objects are not valid as
+  // a React child") and unmounts the whole tree — the register form
+  // vanished behind the ErrorBoundary instead of showing a field error.
+  // Flatten it into readable text here so no caller can trip over it.
+  if (Array.isArray(detail)) {
+    const messages = detail
+      .map(item => {
+        if (typeof item === "string") return item
+        const field = Array.isArray(item?.loc)
+          ? item.loc.filter(part => part !== "body").join(".")
+          : ""
+        const message = typeof item?.msg === "string" ? item.msg : ""
+        if (!message) return ""
+        return field ? `${field}: ${message}` : message
+      })
+      .filter(Boolean)
+    if (messages.length) return messages.join(" ")
+  }
+
+  // Any other non-string shape (a dict, a number) — never hand it to JSX.
+  if (detail && typeof detail === "object") return fallback
 
   if (error?.code === "ECONNABORTED") {
     return "The server took too long to respond — it may be waking up. Please try again."
