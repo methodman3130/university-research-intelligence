@@ -1,0 +1,20 @@
+# Dependencies for the Vercel Python function in api/index.py.
+#
+# Deliberately plain `fastapi`, not `fastapi[standard]`: the standard
+# extra pulls in uvicorn and the CLI, which a serverless function never
+# runs and which only eat into the deployment size limit.
+#
+# The API imports app.services.pipeline_service, which imports the ETL
+# collector, so the scraping libraries are needed here too.
+fastapi
+pymongo
+pydantic-settings
+python-jose[cryptography]
+bcrypt
+google-auth
+email-validator
+requests
+beautifulsoup4
+lxml
+python-dateutil
+python-dotenv
