@@ -1,4 +1,5 @@
 import logging
+import os
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -62,7 +63,16 @@ app.include_router(auth_router)
 def _on_startup() -> None:
     """Create MongoDB's unique/lookup indexes on boot. Idempotent --
     this is the entire "schema migration" MongoDB needs, so there is no
-    separate setup script to run against Atlas."""
+    separate setup script to run against Atlas.
+
+    On a long-lived server this runs once. On Vercel it would run on
+    every cold start -- roughly twenty round trips to Atlas before the
+    first request is answered. Set SKIP_INDEX_INIT=1 there; the nightly
+    GitHub Actions harvest calls ensure_indexes() on every run, so the
+    indexes still get created and kept in step."""
+    if os.getenv("SKIP_INDEX_INIT", "").strip().lower() in {"1", "true", "yes"}:
+        logging.info("SKIP_INDEX_INIT set - skipping index creation on startup")
+        return
     ensure_indexes()
 
 
