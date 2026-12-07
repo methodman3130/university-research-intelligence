@@ -4,6 +4,7 @@ import { useAuth } from "../auth/AuthContext"
 import { errorMessage, warmBackend } from "../api/client"
 import GoogleButton from "../auth/GoogleButton"
 import Logo from "../components/Logo"
+import { Button, Card } from "../components/ui"
 
 // How long a sign-in can run before we tell the user the server is
 // waking rather than leaving them staring at a spinner. The API is on a
@@ -69,12 +70,12 @@ export default function Login() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
-      <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+      <Card className="w-full max-w-sm p-8">
         <Logo size={48} className="mb-4" />
         <p className="text-xs font-bold uppercase tracking-widest text-uc-700">
           University Research Office
         </p>
-        <h1 className="mt-2 text-2xl font-black">Sign in</h1>
+        <h1 className="mt-2 text-2xl font-black text-slate-900">Sign in</h1>
 
         <div className="mt-6">
           <GoogleButton onCredential={handleGoogleCredential} />
@@ -93,7 +94,7 @@ export default function Login() {
             value={email}
             onChange={e => setEmail(e.target.value)}
             placeholder="Email"
-            className="w-full rounded-xl border border-slate-300 px-4 py-3"
+            className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none focus:border-uc-600 focus:ring-2 focus:ring-uc-100"
           />
           <input
             type="password"
@@ -101,7 +102,7 @@ export default function Login() {
             value={password}
             onChange={e => setPassword(e.target.value)}
             placeholder="Password"
-            className="w-full rounded-xl border border-slate-300 px-4 py-3"
+            className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none focus:border-uc-600 focus:ring-2 focus:ring-uc-100"
           />
 
           {error && (
@@ -110,27 +111,23 @@ export default function Login() {
 
           {waking && !error && (
             <p className="text-sm text-slate-500">
-              Waking up the server — this can take up to a minute on the
+              Waking up the server â this can take up to a minute on the
               first sign-in of the day.
             </p>
           )}
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-xl bg-uc-800 px-5 py-3 font-semibold text-white transition hover:bg-uc-900 disabled:opacity-50"
-          >
-            {submitting ? "Signing in..." : "Sign in"}
-          </button>
+          <Button type="submit" disabled={submitting} className="w-full">
+            {submitting ? "Signing inâ¦" : "Sign in"}
+          </Button>
         </form>
 
         <p className="mt-6 text-center text-sm text-slate-600">
           No account?{" "}
-          <Link to="/register" className="font-semibold text-uc-700">
+          <Link to="/register" className="font-semibold text-uc-700 hover:underline">
             Register
           </Link>
         </p>
-      </div>
+      </Card>
     </div>
   )
 }
