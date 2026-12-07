@@ -5,6 +5,7 @@ import Logo from "./Logo"
 const nav = [
   ["/", "Dashboard"],
   ["/opportunities", "Opportunities"],
+  ["/venues", "Publication Venues"],
   ["/research", "Research Registry"],
   ["/research/analytics", "Research Analytics"],
   ["/sources", "Sources"],
