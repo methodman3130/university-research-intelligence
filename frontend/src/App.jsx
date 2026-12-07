@@ -13,6 +13,7 @@ import Login from "./pages/Login"
 import Register from "./pages/Register"
 import Dashboard from "./pages/Dashboard"
 import Opportunities from "./pages/Opportunities"
+import Venues from "./pages/Venues"
 import Sources from "./pages/Sources"
 import Researches from "./pages/Researches"
 import ResearchAnalytics from "./pages/ResearchAnalytics"
@@ -31,6 +32,7 @@ export default function App() {
               <Route element={<Layout />}>
                 <Route path="/" element={<Dashboard />} />
                 <Route path="/opportunities" element={<Opportunities />} />
+                <Route path="/venues" element={<Venues />} />
                 <Route path="/sources" element={<Sources />} />
                 <Route path="/research" element={<Researches />} />
                 <Route path="/research/analytics" element={<ResearchAnalytics />} />
