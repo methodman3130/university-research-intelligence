@@ -55,11 +55,12 @@ export function Card({ children, className = "" }) {
   )
 }
 
-export function Stat({ label, value, hint }) {
+export function Stat({ label, value, hint, tone = "default" }) {
+  const valueColor = tone === "critical" && value ? "text-red-700" : "text-slate-900"
   return (
     <Card className="p-4">
       <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p>
-      <p className="mt-1 text-2xl font-black tabular-nums text-slate-900">{value}</p>
+      <p className={`mt-1 text-2xl font-black tabular-nums ${valueColor}`}>{value}</p>
       {hint && <p className="mt-0.5 text-xs text-slate-500">{hint}</p>}
     </Card>
   )
@@ -79,7 +80,7 @@ export function Button({ variant = "primary", className = "", ...props }) {
   )
 }
 
-/** Skeleton rows, not a "Loading…" sentence: the page keeps its shape
+/** Skeleton rows, not a "Loadingâ¦" sentence: the page keeps its shape
  *  while data arrives instead of collapsing and jumping. */
 export function Skeleton({ rows = 3 }) {
   return (
@@ -91,7 +92,7 @@ export function Skeleton({ rows = 3 }) {
           <div className="mt-2 h-3 w-1/3 animate-pulse rounded bg-slate-100" />
         </div>
       ))}
-      <span className="sr-only">Loading…</span>
+      <span className="sr-only">Loadingâ¦</span>
     </div>
   )
 }
