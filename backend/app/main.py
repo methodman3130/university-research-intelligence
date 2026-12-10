@@ -10,7 +10,7 @@ from app.api.research_routes import router as research_router
 from app.api.routes import router as api_router
 from app.api.venue_routes import router as venue_router
 from app.core.config import settings
-from app.core.database import ensure_indexes
+from app.core.database import ensure_google_sub_index, ensure_indexes
 
 logging.basicConfig(
     level=logging.INFO,
@@ -75,7 +75,8 @@ def _on_startup() -> None:
     GitHub Actions harvest calls ensure_indexes() on every run, so the
     indexes still get created and kept in step."""
     if os.getenv("SKIP_INDEX_INIT", "").strip().lower() in {"1", "true", "yes"}:
-        logging.info("SKIP_INDEX_INIT set - skipping index creation on startup")
+        logging.info("SKIP_INDEX_INIT set - checking auth index only")
+        ensure_google_sub_index()
         return
     ensure_indexes()
 
