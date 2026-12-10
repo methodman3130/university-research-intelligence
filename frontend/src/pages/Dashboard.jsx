@@ -19,7 +19,7 @@ function ScheduleNotice({ dueSoon, overdue }) {
           <div>
             <h4 className="font-bold text-slate-900">{record.title}</h4>
             <p className="mt-1 text-xs text-slate-600">
-              {record.college_or_unit || "UC research record"} Â· Progress: {record.progress_percent || 0}%
+              {record.college_or_unit || "UC research record"} · Progress: {record.progress_percent || 0}%
             </p>
           </div>
           <Badge tone={type === "due" ? "caution" : "critical"}>{timing}</Badge>
@@ -160,7 +160,7 @@ export default function Dashboard() {
         subtitle="Monitor research grants and call for paper opportunities."
       >
         <Button onClick={runPipeline} disabled={running} className="w-full sm:w-auto">
-          {running ? "Running pipelineâ¦" : "Run pipeline"}
+          {running ? "Running pipeline…" : "Run pipeline"}
         </Button>
       </PageHeader>
 
