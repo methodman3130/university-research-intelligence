@@ -5,11 +5,12 @@ After Simple v1 runs successfully:
 ## Phase 2
 
 1. ~~Add authentication~~ — done, see `docs/AUTH.md` (email/password +
-   Google sign-in). ~~Password reset~~ — done too, same doc (needs a
-   `RESEND_API_KEY` set in production to actually send the email; logs
-   the link server-side until then). Still open from this item: a
-   researcher profile editor, email verification, and role-gated
-   admin endpoints (role is stored per user but nothing checks it yet).
+   Google sign-in). ~~Password reset~~ — done too, same doc.
+   ~~Wire up `RESEND_API_KEY` in production~~ — done; reset emails now
+   actually send via Resend instead of only logging server-side. Still
+   open from this item: a researcher profile editor, email
+   verification, and role-gated admin endpoints (role is stored per
+   user but nothing checks it yet).
 2. Add a Google Forms → FastAPI researcher/project intake endpoint.
 3. Add email alerts (e.g. a small script run alongside the ETL job).
 4. Add more official source adapters.
