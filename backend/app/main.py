@@ -92,3 +92,20 @@ def health():
         "system": "UC Research Opportunities Hub",
         "version": "1.1.0",
     }
+
+
+@app.get("/api/debug/mail-config")
+def debug_mail_config():
+    """TEMPORARY — remove once Resend env vars are confirmed wired up.
+
+    Reports presence/shape only, never the actual secret value.
+    """
+    from app.core.config import settings
+
+    return {
+        "app_env": settings.app_env,
+        "resend_api_key_set": bool(settings.resend_api_key),
+        "resend_api_key_len": len(settings.resend_api_key),
+        "mail_from": settings.mail_from,
+        "web_base_url": settings.web_base_url,
+    }
