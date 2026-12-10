@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 
 from pymongo import ASCENDING, MongoClient, ReturnDocument
+from pymongo.errors import OperationFailure
 
 from app.core.config import settings
 
@@ -64,6 +65,58 @@ def next_id(sequence_name: str) -> int:
     return doc["seq"]
 
 
+def ensure_google_sub_index() -> None:
+    """Enforce uniqueness only for real Google subject IDs.
+
+    Password-only users keep google_sub=null. A unique sparse index still
+    indexes explicit null values, so that index would permit only one such
+    user. A partial unique index excludes null and missing values while
+    preserving uniqueness for actual Google IDs.
+    """
+    expected_filter = {"google_sub": {"$type": "string"}}
+    expected_name = "google_sub_string_unique"
+    indexes = db.users.index_information()
+
+    def is_google_sub_index(index: dict) -> bool:
+        return index.get("key") == [("google_sub", 1)]
+
+    current = indexes.get(expected_name)
+    valid = bool(
+        current
+        and current.get("unique") is True
+        and current.get("partialFilterExpression") == expected_filter
+        and is_google_sub_index(current)
+    )
+
+    # Remove the legacy full-field unique index (and any wrong version of
+    # our replacement) before creating the partial index. A concurrent
+    # cold start may remove a stale index first, which is safe to ignore.
+    if not valid:
+        for name, index in indexes.items():
+            if name != "_id_" and is_google_sub_index(index):
+                try:
+                    db.users.drop_index(name)
+                except OperationFailure as exc:
+                    if exc.code != 27:  # IndexNotFound from another cold start
+                        raise
+
+        db.users.create_index(
+            "google_sub",
+            unique=True,
+            name=expected_name,
+            partialFilterExpression=expected_filter,
+        )
+    else:
+        # Remove an obsolete legacy index left by an interrupted migration.
+        for name, index in indexes.items():
+            if name not in {"_id_", expected_name} and is_google_sub_index(index):
+                try:
+                    db.users.drop_index(name)
+                except OperationFailure as exc:
+                    if exc.code != 27:
+                        raise
+
+
 def ensure_indexes() -> None:
     """Create every unique/lookup index the app relies on. Safe to call
     repeatedly (index creation is a no-op once an identical index
@@ -72,7 +125,7 @@ def ensure_indexes() -> None:
     module never requires a live database connection.
     """
     db.users.create_index("email", unique=True)
-    db.users.create_index("google_sub", unique=True, sparse=True)
+    ensure_google_sub_index()
 
     # Password-reset tokens. expires_at is a TTL index (expireAfterSeconds=0
     # means "expire exactly at the stored time"), so spent and stale tokens
