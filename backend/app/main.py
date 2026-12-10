@@ -4,6 +4,7 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.admin_routes import router as admin_router
 from app.api.auth_routes import router as auth_router
 from app.api.research_routes import router as research_router
 from app.api.routes import router as api_router
@@ -59,6 +60,7 @@ app.include_router(api_router, prefix="/api")
 app.include_router(research_router, prefix="/api")
 app.include_router(venue_router, prefix="/api")
 app.include_router(auth_router)
+app.include_router(admin_router)
 
 
 @app.on_event("startup")
