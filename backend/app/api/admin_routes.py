@@ -1,14 +1,12 @@
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from app.core.database import get_db, utcnow
 from app.core.security import get_current_user, hash_password
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
-
-ROLES = {"RESEARCHER", "RESEARCH_ADMIN", "SYSTEM_ADMIN"}
 
 
 class UserUpdate(BaseModel):
@@ -19,6 +17,13 @@ class UserUpdate(BaseModel):
 
 class PasswordUpdate(BaseModel):
     new_password: str = Field(min_length=8, max_length=128)
+
+    @field_validator("new_password")
+    @classmethod
+    def enforce_bcrypt_byte_limit(cls, value: str) -> str:
+        if len(value.encode("utf-8")) > 72:
+            raise ValueError("Password must be 72 UTF-8 bytes or fewer.")
+        return value
 
 
 def require_system_admin(user: dict = Depends(get_current_user)) -> dict:
@@ -75,9 +80,14 @@ def update_user(
         raise HTTPException(status_code=404, detail="User not found.")
 
     if "name" in changes:
+        if changes["name"] is None:
+            raise HTTPException(status_code=422, detail="Name cannot be blank.")
         changes["name"] = changes["name"].strip()
         if not changes["name"]:
             raise HTTPException(status_code=422, detail="Name cannot be blank.")
+
+    if any(changes.get(key) is None for key in ("role", "active") if key in changes):
+        raise HTTPException(status_code=422, detail="Role and active status cannot be null.")
 
     if user_id == admin["_id"] and (
         changes.get("active") is False
