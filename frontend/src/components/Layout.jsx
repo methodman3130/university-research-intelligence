@@ -77,7 +77,7 @@ export default function Layout() {
       </div>
       <p className="mt-2 text-xs text-uc-200">Grants &amp; Calls Tracker · University Research Office</p>
       <nav className="mt-6 space-y-1.5">
-        {nav.map(([to, label]) => (
+        {[...nav, ...(user?.role === "SYSTEM_ADMIN" ? [["/admin/users", "User management"]] : [])].map(([to, label]) => (
           <NavLink
             key={to}
             to={to}
