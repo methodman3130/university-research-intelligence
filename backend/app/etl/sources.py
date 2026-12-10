@@ -232,6 +232,18 @@ INTERNATIONAL_CFP_SOURCES = [
         "scope": "INTERNATIONAL",
         "require_deadline": True,
     },
+    {
+        # Official publisher page featuring current Springer calls. The
+        # broad /search endpoint is robots-disallowed; this curated page links
+        # to detail pages with CFP deadlines.
+        "code": "SPRINGER_FEATURED",
+        "name": "Springer Nature Featured Calls for Papers",
+        "kind": "html",
+        "listing_url": "https://link.springer.com/brands/springer",
+        "item_selector": "a[href*='/collections/']",
+        "scope": "INTERNATIONAL",
+        "require_deadline": True,
+    },
 ]
 
 
