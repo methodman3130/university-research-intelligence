@@ -37,30 +37,36 @@ export default function Sources() {
 
         {!loading && !error && items.length > 0 && (
           <Card className="overflow-hidden">
-            <table className="w-full text-sm">
-              <thead className="bg-slate-50">
-                <tr>
-                  <th className="px-4 py-3 text-left font-semibold text-slate-600">Code</th>
-                  <th className="px-4 py-3 text-left font-semibold text-slate-600">Source</th>
-                  <th className="px-4 py-3 text-left font-semibold text-slate-600">Trust</th>
-                  <th className="px-4 py-3 text-left font-semibold text-slate-600">Enabled</th>
-                </tr>
-              </thead>
-              <tbody>
-                {items.map(item => (
-                  <tr key={item.id} className="border-t border-slate-100">
-                    <td className="px-4 py-3 font-semibold text-slate-900">{item.code}</td>
-                    <td className="px-4 py-3 text-slate-700">{item.name}</td>
-                    <td className="px-4 py-3 text-slate-700">{item.trust_level}</td>
-                    <td className="px-4 py-3">
-                      <Badge tone={item.enabled ? "positive" : "neutral"}>
-                        {item.enabled ? "Yes" : "No"}
-                      </Badge>
-                    </td>
+            {/* The table itself scrolls horizontally below its own breakpoint
+                rather than squeezing four columns into a phone's width, and
+                the Card keeps overflow-hidden so its rounded corners still
+                clip the scroll area cleanly. */}
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[520px] text-sm">
+                <thead className="bg-slate-50">
+                  <tr>
+                    <th className="px-4 py-3 text-left font-semibold text-slate-600">Code</th>
+                    <th className="px-4 py-3 text-left font-semibold text-slate-600">Source</th>
+                    <th className="px-4 py-3 text-left font-semibold text-slate-600">Trust</th>
+                    <th className="px-4 py-3 text-left font-semibold text-slate-600">Enabled</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {items.map(item => (
+                    <tr key={item.id} className="border-t border-slate-100">
+                      <td className="px-4 py-3 font-semibold text-slate-900">{item.code}</td>
+                      <td className="px-4 py-3 text-slate-700">{item.name}</td>
+                      <td className="px-4 py-3 text-slate-700">{item.trust_level}</td>
+                      <td className="px-4 py-3">
+                        <Badge tone={item.enabled ? "positive" : "neutral"}>
+                          {item.enabled ? "Yes" : "No"}
+                        </Badge>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </Card>
         )}
       </div>

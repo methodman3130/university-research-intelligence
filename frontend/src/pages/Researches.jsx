@@ -163,14 +163,14 @@ export default function Researches() {
                   <div>
                     <h2 className="font-bold text-slate-900">{record.title}</h2>
                     <p className="mt-1 text-sm text-slate-600">
-                      {record.college_or_unit} Â· {record.researcher_type?.replaceAll("_", " ")}
+                      {record.college_or_unit} · {record.researcher_type?.replaceAll("_", " ")}
                     </p>
                   </div>
                   <Badge tone="neutral">{record.status?.replaceAll("_", " ")}</Badge>
                 </div>
                 <p className="mt-2 text-sm text-slate-700">{record.abstract}</p>
                 <p className="mt-2 text-xs text-slate-500">
-                  Progress: {record.progress_percent || 0}% Â· Keywords: {(record.keywords || []).join(", ") || "Not set"}
+                  Progress: {record.progress_percent || 0}% · Keywords: {(record.keywords || []).join(", ") || "Not set"}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <Button variant="secondary" onClick={() => { setSelected(record); setRecommendations([]) }}>View record</Button>
@@ -251,7 +251,7 @@ export default function Researches() {
               <input type="file" accept=".pdf,.doc,.docx" onChange={e => setFile(e.target.files?.[0] || null)} className="mt-1 block w-full text-sm font-normal" />
             </label>
             <div className="flex gap-2">
-              <Button disabled={saving}>{saving ? "Savingâ¦" : "Save record"}</Button>
+              <Button disabled={saving}>{saving ? "Saving…" : "Save record"}</Button>
               {editing && <Button type="button" variant="secondary" onClick={reset}>Cancel</Button>}
             </div>
           </form>
@@ -265,7 +265,7 @@ export default function Researches() {
               <p className="text-sm font-semibold text-uc-700">Research record</p>
               <h2 className="mt-1 text-2xl font-black text-slate-900">{selected.title}</h2>
               <p className="mt-2 text-sm text-slate-600">
-                {selected.college_or_unit} Â· {selected.researcher_type?.replaceAll("_", " ")}
+                {selected.college_or_unit} · {selected.researcher_type?.replaceAll("_", " ")}
               </p>
             </div>
             <div className="flex gap-2 print:hidden">
@@ -314,7 +314,7 @@ export default function Researches() {
                     </div>
                     <strong className="mt-3 block text-slate-900">{item.title}</strong>
                     <span className="mt-1 block text-slate-600">{item.organization}</span>
-                    <span className="mt-2 block text-slate-500">{item.reasons.join(" Â· ")}</span>
+                    <span className="mt-2 block text-slate-500">{item.reasons.join(" · ")}</span>
                   </a>
                 ))}
               </div>

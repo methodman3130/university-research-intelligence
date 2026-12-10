@@ -17,8 +17,8 @@ export default function Opportunities() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
 
-  // This request previously had no .catch(). Any failure â an expired
-  // token, or the backend waking from sleep â became an unhandled
+  // This request previously had no .catch(). Any failure — an expired
+  // token, or the backend waking from sleep — became an unhandled
   // promise rejection and the page just sat there empty with no
   // explanation. A 401 is left to the axios interceptor, which signs the
   // user out and lets ProtectedRoute send them to /login.
@@ -151,7 +151,7 @@ export default function Opportunities() {
 
       <input
         className="mt-5 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none focus:border-uc-600 focus:ring-2 focus:ring-uc-100 print:hidden"
-        placeholder="Search calls and grantsâ¦"
+        placeholder="Search calls and grants…"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
@@ -202,7 +202,7 @@ export default function Opportunities() {
               rel="noreferrer"
               className="mt-4 inline-block font-semibold text-uc-800 hover:underline print:hidden"
             >
-              Open official source â
+              Open official source →
             </a>
 
             {/* A clickable link does nothing on paper, so the printed

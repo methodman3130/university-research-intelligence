@@ -41,7 +41,7 @@ export default function ResearchAnalytics() {
     <div className="space-y-6 print:space-y-4">
       <PageHeader
         title="Research Registry Analytics"
-        subtitle="University of the Cordilleras Â· Research Services Office â institutional view of ongoing and completed research records."
+        subtitle="University of the Cordilleras · Research Services Office — institutional view of ongoing and completed research records."
       >
         <Button variant="secondary" onClick={() => window.print()} className="print:hidden">Print report</Button>
       </PageHeader>
