@@ -38,6 +38,19 @@ session token; the frontend redirects anyone without one to `/login`.
   the frontend just deletes its stored token. The endpoint exists so
   there's one consistent call to make, and so a token blacklist could
   be added behind it later without changing the frontend.
+- **Forgot/reset password.** `POST /api/auth/password/forgot` always
+  returns the same generic message whether or not the email is
+  registered, so it can't be used to find out which addresses have
+  accounts. If the email exists, it stores the SHA-256 of a random
+  single-use token (never the raw token — see `generate_reset_token`'s
+  docstring in `security.py`) with a 30-minute TTL index that lets
+  MongoDB delete it automatically, and emails a link via Resend.
+  `POST /api/auth/password/reset` spends that token and sets the new
+  password. Resetting does **not** sign out sessions already issued —
+  this app's JWTs carry no revocation claim (see "No refresh tokens"
+  below), so an existing 24h session on another device keeps working
+  until it naturally expires. That's a real gap, not an oversight; see
+  `docs/NEXT_STEPS.md` if it needs closing.
 
 ## Setting up Google sign-in
 
@@ -96,16 +109,44 @@ Building real role-gated endpoints (e.g. only `SYSTEM_ADMIN` can manage
 dependency alongside `get_current_user` in `security.py` — but wasn't
 built because nothing in this app is admin-only yet.
 
+## Setting up password-reset emails
+
+Forgot/reset password works with zero configuration in development —
+`POST /api/auth/password/forgot` returns the reset link directly in its
+response as `dev_reset_link` (clearly labeled, and only when
+`APP_ENV` isn't `production`), so there's nothing to install just to
+exercise the flow locally.
+
+To actually deliver the email in production:
+
+1. Create a [Resend](https://resend.com) account, add your sending
+   domain, and publish the SPF/DKIM records it gives you. Until a
+   domain is verified, Resend's `onboarding@resend.dev` sender only
+   delivers to the address registered on the Resend account — enough
+   to test with, not enough for real users.
+2. Set in the backend's environment:
+   - `RESEND_API_KEY` — from Resend
+   - `MAIL_FROM` — e.g. `UC Research Opportunities Hub <no-reply@yourdomain>`
+   - `WEB_BASE_URL` — the frontend's real origin (e.g.
+     `https://university-research-intelligence.vercel.app`); reset
+     links are built from this, never from the request's `Host` header
+3. Restart the backend.
+
+With no `RESEND_API_KEY` set in production, the endpoint logs the reset
+link server-side instead of emailing it or returning it to the caller
+— silently handing a live reset link back to whoever asked for it would
+turn "forgot password" into "anyone who knows an address can take over
+that account." An administrator with access to the deploy logs can
+relay the link manually in the meantime — strictly better than the
+previous "construct a bcrypt hash by hand in the database" path, but
+still manual until Resend is configured.
+
 ## What's intentionally not built
 
 Matching the rest of this codebase's "simple first" philosophy — these
 are real gaps, not oversights, and are reasonable Phase 2 work
 (`docs/NEXT_STEPS.md`):
 
-- **No password reset / forgot-password flow.** A locked-out
-  password-only user currently has no self-service way back in; someone
-  with database access has to reset it manually, or the person just
-  uses Google sign-in on the same email if they have one.
 - **No email verification** on password registration — anyone can
   register with any email address they type in. Google sign-in doesn't
   have this problem since Google already verifies `email_verified`.

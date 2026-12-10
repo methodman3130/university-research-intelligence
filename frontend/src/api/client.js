@@ -29,6 +29,8 @@ const SLOW_ENDPOINTS = [
   "/api/auth/login",
   "/api/auth/register",
   "/api/auth/google",
+  "/api/auth/password/forgot",
+  "/api/auth/password/reset",
   "/api/pipeline/run",
 ]
 

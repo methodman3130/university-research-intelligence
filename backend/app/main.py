@@ -17,7 +17,7 @@ logging.basicConfig(
 )
 
 app = FastAPI(
-    title="University Research Call for Paper Opportunity and Grants",
+    title="UC Research Opportunities Hub",
     version="1.1.0",
 )
 
@@ -89,6 +89,6 @@ def health():
     """
     return {
         "status": "ok",
-        "system": "University Research Call for Paper Opportunity and Grants",
+        "system": "UC Research Opportunities Hub",
         "version": "1.1.0",
     }

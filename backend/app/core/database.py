@@ -74,6 +74,12 @@ def ensure_indexes() -> None:
     db.users.create_index("email", unique=True)
     db.users.create_index("google_sub", unique=True, sparse=True)
 
+    # Password-reset tokens. expires_at is a TTL index (expireAfterSeconds=0
+    # means "expire exactly at the stored time"), so spent and stale tokens
+    # are deleted by MongoDB itself rather than needing a cleanup job.
+    db.password_resets.create_index("token_hash", unique=True)
+    db.password_resets.create_index("expires_at", expireAfterSeconds=0)
+
     # Unused by any current route, kept for schema parity with the
     # original MySQL tables in case researcher-level features return.
     db.researchers.create_index("email", unique=True)

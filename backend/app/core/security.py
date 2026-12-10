@@ -1,14 +1,16 @@
 """
-Password hashing, JWT session tokens, and the "who is calling this
-endpoint" dependency used across the API.
+Password hashing, JWT session tokens, password-reset tokens, and the
+"who is calling this endpoint" dependency used across the API.
 
 Deliberately plain, matching the rest of this codebase: bcrypt directly
 (not passlib — passlib is unmaintained and its bcrypt backend is broken
 against current bcrypt releases) and python-jose for JWTs. No refresh
-tokens, no token blacklist/revocation list, no password reset flow yet
-— see docs/AUTH.md for what's here and what's intentionally deferred.
+tokens, no token blacklist/revocation list — see docs/AUTH.md for what's
+here and what's intentionally deferred.
 """
 
+import hashlib
+import secrets
 from datetime import datetime, timedelta, timezone
 
 import bcrypt
@@ -36,6 +38,27 @@ def verify_password(plain_password: str, password_hash: str) -> bool:
         plain_password.encode("utf-8"),
         password_hash.encode("utf-8"),
     )
+
+
+def generate_reset_token() -> tuple[str, str]:
+    """Return (raw_token, token_hash) for a password-reset link.
+
+    Only the SHA-256 hash is ever stored (see password_resets in
+    database.py). A raw token in that collection would itself be a
+    bearer credential for the account it belongs to — anyone who could
+    read the database (a backup, a misconfigured export) could use it
+    directly, exactly like a leaked password. SHA-256 rather than bcrypt
+    is correct here and only here: the input is 32 random bytes with no
+    guessing margin, so there is nothing for a slow hash to defend
+    against, and a fast hash keeps the reset lookup a single indexed
+    query instead of a bcrypt comparison per stored token.
+    """
+    raw_token = secrets.token_urlsafe(32)
+    return raw_token, hash_reset_token(raw_token)
+
+
+def hash_reset_token(raw_token: str) -> str:
+    return hashlib.sha256(raw_token.encode("utf-8")).hexdigest()
 
 
 def create_access_token(user_id: int, email: str) -> str:

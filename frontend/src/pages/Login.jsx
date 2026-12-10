@@ -104,6 +104,11 @@ export default function Login() {
             placeholder="Password"
             className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none focus:border-uc-600 focus:ring-2 focus:ring-uc-100"
           />
+          <div className="text-right">
+            <Link to="/forgot-password" className="text-sm font-semibold text-uc-700 hover:underline">
+              Forgot your password?
+            </Link>
+          </div>
 
           {error && (
             <p className="text-sm text-red-600">{error}</p>

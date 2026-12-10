@@ -5,7 +5,9 @@ from app.core.config import settings
 from app.core.security import (
     create_access_token,
     decode_access_token,
+    generate_reset_token,
     hash_password,
+    hash_reset_token,
     verify_password,
 )
 
@@ -41,6 +43,26 @@ def test_decode_access_token_rejects_garbage():
 
     with pytest.raises(HTTPException):
         decode_access_token("not.a.valid.token")
+
+
+def test_generate_reset_token_hash_matches():
+    raw_token, token_hash = generate_reset_token()
+    assert hash_reset_token(raw_token) == token_hash
+
+
+def test_generate_reset_token_is_unique_and_unguessable():
+    first_raw, first_hash = generate_reset_token()
+    second_raw, second_hash = generate_reset_token()
+    assert first_raw != second_raw
+    assert first_hash != second_hash
+    # 32 random bytes, url-safe base64-encoded — long enough that a
+    # truncated or malformed token isn't mistaken for a real one.
+    assert len(first_raw) >= 40
+
+
+def test_hash_reset_token_rejects_wrong_token():
+    _, token_hash = generate_reset_token()
+    assert hash_reset_token("a-completely-different-token") != token_hash
 
 
 def test_decode_access_token_rejects_wrong_signature():
