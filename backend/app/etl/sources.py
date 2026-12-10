@@ -244,6 +244,26 @@ INTERNATIONAL_CFP_SOURCES = [
         "scope": "INTERNATIONAL",
         "require_deadline": True,
     },
+    {
+        # ZEP's public conference directory lists open calls and deadlines.
+        "code": "ZEP_CFP",
+        "name": "ZEP Research Conferences",
+        "kind": "html",
+        "listing_url": "https://zepresearch.com/conference",
+        "item_selector": "h2 a, h3 a, a[href*='zepresearch.com']",
+        "scope": "INTERNATIONAL",
+        "require_deadline": True,
+    },
+    {
+        # CERADA's official conference directory links to CFP detail pages.
+        "code": "CERADA_CFP",
+        "name": "CERADA / Confworld Conferences",
+        "kind": "html",
+        "listing_url": "https://confworld.org/conference",
+        "item_selector": "a[href*='/conference/']",
+        "scope": "INTERNATIONAL",
+        "require_deadline": True,
+    },
 ]
 
 
