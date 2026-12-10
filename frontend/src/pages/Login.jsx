@@ -69,7 +69,7 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
+    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10">
       <Card className="w-full max-w-sm p-8">
         <Logo size={48} className="mb-4" />
         <p className="text-xs font-bold uppercase tracking-widest text-uc-700">
@@ -111,13 +111,13 @@ export default function Login() {
 
           {waking && !error && (
             <p className="text-sm text-slate-500">
-              Waking up the server â this can take up to a minute on the
+              Waking up the server — this can take up to a minute on the
               first sign-in of the day.
             </p>
           )}
 
           <Button type="submit" disabled={submitting} className="w-full">
-            {submitting ? "Signing inâ¦" : "Sign in"}
+            {submitting ? "Signing in…" : "Sign in"}
           </Button>
         </form>
 

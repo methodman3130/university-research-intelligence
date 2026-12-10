@@ -7,6 +7,17 @@
   <!-- Falls back to the browser's default icon until a real favicon is
        added — see docs/BRANDING.md. -->
   <link rel="icon" href="/uc-logo.png" />
+  <!-- index.css names "Inter" as the body font but nothing previously
+       loaded it, so every browser was silently falling back to its
+       system-ui default (Segoe UI, Roboto, San Francisco...) -- never
+       wrong-looking exactly, but also never the one consistent typeface
+       the brand comment in index.css says it should be. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+  />
   <title>University Research Call for Paper Opportunity and Grants</title>
 </head>
 <body>
