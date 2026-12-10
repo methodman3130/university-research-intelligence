@@ -97,17 +97,11 @@ don't, so this also naturally excludes those if you want it to.
 
 `users.role` is `RESEARCHER`, `RESEARCH_ADMIN`, or `SYSTEM_ADMIN`. Every
 self-registered account (password or Google) defaults to `RESEARCHER`.
-**Nothing in the API currently checks role** — there's no admin-only
-endpoint yet, so promoting someone today just means running:
-
-```sql
-UPDATE users SET role='SYSTEM_ADMIN' WHERE email='someone@uc-bcf.edu.ph';
-```
-
-Building real role-gated endpoints (e.g. only `SYSTEM_ADMIN` can manage
-`opportunity_sources`) is straightforward — a `require_role("SYSTEM_ADMIN")`
-dependency alongside `get_current_user` in `security.py` — but wasn't
-built because nothing in this app is admin-only yet.
+The user management endpoints under `/api/admin/users` require an active
+`SYSTEM_ADMIN` account. The dashboard lets system administrators search
+accounts, change roles, activate/deactivate users, set passwords directly,
+and delete accounts. The API prevents an administrator from removing their
+own access or deleting/deactivating the last active system administrator.
 
 ## Setting up password-reset emails
 
