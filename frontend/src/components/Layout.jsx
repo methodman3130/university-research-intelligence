@@ -62,7 +62,7 @@ export default function Layout() {
         <div className="flex items-center gap-3">
           <Logo size={36} />
           <h1 className="text-base font-black leading-tight text-balance">
-            Research Call for Paper Opportunity and Grants
+            UC Research Opportunities Hub
           </h1>
         </div>
         <button
@@ -75,7 +75,7 @@ export default function Layout() {
           </svg>
         </button>
       </div>
-      <p className="mt-2 text-xs text-uc-200">University Research Office</p>
+      <p className="mt-2 text-xs text-uc-200">Grants &amp; Calls Tracker · University Research Office</p>
       <nav className="mt-6 space-y-1.5">
         {nav.map(([to, label]) => (
           <NavLink
@@ -113,7 +113,7 @@ export default function Layout() {
       <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-uc-900/10 bg-uc-950 px-4 py-3 text-white print:hidden lg:hidden">
         <div className="flex min-w-0 items-center gap-2.5">
           <Logo size={28} />
-          <span className="truncate text-sm font-bold">University Research Intelligence</span>
+          <span className="truncate text-sm font-bold">UC Research Opportunities Hub</span>
         </div>
         <button
           onClick={() => setDrawerOpen(true)}

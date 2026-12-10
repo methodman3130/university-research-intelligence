@@ -156,8 +156,8 @@ export default function Dashboard() {
   return (
     <div className="space-y-6 sm:space-y-8">
       <PageHeader
-        title="University Research Intelligence"
-        subtitle="Monitor research grants and call for paper opportunities."
+        title="UC Research Opportunities Hub"
+        subtitle="Grants & Calls Tracker — monitor research grants and call for paper opportunities."
       >
         <Button onClick={runPipeline} disabled={running} className="w-full sm:w-auto">
           {running ? "Running pipeline…" : "Run pipeline"}
